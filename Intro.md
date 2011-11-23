@@ -59,8 +59,4 @@ So CocoaAsyncSocket provides a great API that simplifies networking for you. But
 - [[General Documentation | GeneralDocumentation]]
 - [[Common Pitfalls | CommonPitfalls]]
 
-## Done so soon?
-
-We hope this has provided a valuable introduction to networking. Feel free to comment if there are questions directly related to the intro topics. See the other wiki articles for more information.
-
 Another invaluable resource is the [CocoaAsyncSocket mailing list](http://groups.google.com/group/cocoaasyncsocket).
