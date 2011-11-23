@@ -4,7 +4,7 @@ If you're a beginner to networking, this is the place to start. Working with a s
 
 We will keep it brief, and will maintain a focus on developers: just what developers need to accomplish their goal, while not skipping important fundamentals that could later cause problems.
 
-## Sockets, Ports, and DNS - Oh My!
+## Sockets, Ports, and DNS - Oh My! 
 
 In networking parlance, a computer is a host for a number of sockets. A socket is one end of a communication channel called a network connection; the other end is another socket. From its own point of view, any socket is the local socket, and the socket at the other end of the connection is the remote socket.
 
@@ -52,9 +52,12 @@ So there are a lot of great reasons to use TCP, and it fits in nicely with a lot
 
 ## Sockets and AsyncSocket
 
-So… UDP and TCP: how do we use them? Is that what AsyncSocket is? An implementation of TCP? Nope, not quite. As you can imagine, TCP and UDP are used all over the place. So naturally they are provided by the operating system. If you open up your terminal and type "man socket" you can see the low level BSD socket API. AsyncSocket is essentially a wrapper that sits on top of lower level socket API's that provides you, the developer, an easy to use framework that matches the Objective-C paradigms.
+So... UDP and TCP... how do we use them? Is that what the CocoaAsyncSocket libraries provide? Implementations of TCP and UDP? Nope, not quite. As you can imagine, TCP and UDP are used all over the place. So naturally they are provided by the operating system. If you open up your terminal and type "man socket" you can see the low level BSD socket API. The libraries are essentially wrappers that sits on top of low-level socket API's and provide you, the developer, an easy to use framework in Objective-C.
 
-So AsyncSocket provides a great API that simplifies networking for you. But networking can still be tricky, so we recommend you read the [[general documentation | GeneralDocumentation]] and [[common pitfalls | CommonPitfalls]] documents before you get started.
+So CocoaAsyncSocket provides a great API that simplifies networking for you. But networking can still be tricky, so we recommend you read the following before you get started:
+
+- [[General Documentation | GeneralDocumentation]]
+- [[Common Pitfalls | CommonPitfalls]]
 
 ## Done so soon?
 
