@@ -54,4 +54,37 @@ CocoaAsyncSocket provides easy-to-use and powerful asynchronous socket libraries
 
 ## UDP
 
-**AsyncUdpSocket** is a UDP/IP socket networking library that wraps CFSocket.
+**GCDAsyncUdpSocket** is a UDP/IP socket networking library built atop Grand Central Dispatch. Here are the key features:
+
+- Native objective-c, fully self-contained in one class.<br/>
+  _No need to muck around with low-level sockets. This class handles everything for you._
+
+- Full delegate support.<br/>
+  _Errors, send completions, receive completions, and disconnections all result in a call to your delegate method._
+
+- Queued non-blocking send and receive operations, with optional timeouts.<br/>
+  _You tell it what to send or receive, and it handles everything for you. Queueing, buffering, waiting and checking errno - all handled for you automatically._
+
+- Support for IPv4 and IPv6.<br/>
+  _Automatically send/recv using IPv4 and/or IPv6. No more worrying about multiple sockets._
+
+- Fully GCD based and Thread-Safe<br/>
+  _It runs entirely within its own GCD dispatch_queue, and is completely thread-safe. Further, the delegate methods are all invoked asynchronously onto a dispatch_queue of your choosing. This means parallel operation of your socket code, and your delegate/processing code._
+
+<br/>
+**AsyncUdpSocket** is a UDP/IP socket networking library that wraps CFSocket. Here are the key features:
+
+- Native objective-c, fully self-contained in one class.<br/>
+  _No need to muck around with low-level sockets. This class handles everything for you._
+
+- Full delegate support.<br/>
+  _Errors, send completions, receive completions, and disconnections all result in a call to your delegate method._
+
+- Queued non-blocking send and receive operations, with optional timeouts.<br/>
+  _You tell it what to send or receive, and it handles everything for you. Queueing, buffering, waiting and checking errno - all handled for you automatically._
+
+- Support for IPv4 and IPv6.<br/>
+  _Automatically send/recv using IPv4 and/or IPv6. No more worrying about multiple sockets._
+
+- Fully Run-loop based<br/>
+  _Use it on the main thread or a worker thread. It plugs into the NSRunLoop with configurable modes._
