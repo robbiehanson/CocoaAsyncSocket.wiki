@@ -158,3 +158,64 @@ You're writing the client-side of a protocol where the server sends responses wi
     }
 }
 ```
+
+Let's look at another example. After all, not all protocols use a fixed length header. HTTP is one such protocol.
+
+A typical HTTP response looks something like this:
+
+> HTTP/1.1 200 OK<br/>
+> Date: Thu, 24 Nov 2011 02:18:50 GMT<br/>
+> Server: Apache/2.2.3 (CentOS)<br/>
+> X-Powered-By: PHP/5.1.6<br/>
+> Content-Length: 5233<br/>
+> Content-Type: text/html; charset=UTF-8<br/>
+
+That's just an example. There could be any number of header fields. In other words, the HTTP header has a variable length. How do we read it?
+
+Well the HTTP protocol explains how. Each line in the header is terminated with a CRLF (carriage-return, line-feed : "\\r\\n"). Furthermore, the end of the header is marked with 2 back-to-back CRLF's. And the length of the body is specified via the "Content-Length" header field. So we could do something like this:
+
+```objective-c
+- (void)socket:(AsyncSocket *)sender didReadData:(NSData *)data withTag:(long)tag
+{
+    if (tag == HTTP_HEADER)
+    {
+        int bodyLength = [self parseHttpHeader:data];
+        [socket readDataToLength:bodyLength withTimeout:-1 tag:HTTP_BODY];
+    }
+    else if (tag == HTTP_BODY)
+    {
+        // Process response
+        [self processHttpBody:data];
+
+        // Read header of next response
+        NSData *term = [@"\r\n\r\n" dataUsingEncoding:NSUTF8StringEncoding];
+        [socket readDataToData:term withTimeout:-1 tag:HTTP_HEADER];
+    }
+}
+```
+
+I've listed 2 available read methods. There are close to 10 different read methods available. They provide more advanced options such as specifying a maxLength, or providing your own read buffer.
+
+### Writing a server
+
+GCDAsyncSocket also allows you to create a server, and accept incoming connections. It looks something like this:
+```objective-c
+listenSocket = [[GCDAsyncSocket alloc] initWithDelegate:self delegateQueue:dispatch_get_main_queue()];
+
+NSError *error = nil;
+if (![listenSocket acceptOnPort:port error:&error])
+{
+    NSLog(@"I goofed: %@", error];
+}
+
+- (void)socket:(GCDAsyncSocket *)sender didAcceptNewSocket:(GCDAsyncSocket *)newSocket
+{
+    // The "sender" parameter is the listenSocket we created.
+    // The "newSocket" is a new instance of GCDAsyncSocket.
+    // It represents the accepted incoming client connection.
+
+    // Do server stuff with newSocket...
+}
+```
+
+It's as simple as that! For a more concrete example, see the "EchoServer" sample project that comes with the repository.
