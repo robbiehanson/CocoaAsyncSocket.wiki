@@ -1,6 +1,3 @@
-GCDAsyncSocket API Reference
-
-# Introduction
 
 GCDAsyncSocket is a TCP socket library built upon Grand Central Dispatch. The project also contains a RunLoop based version, as well as UDP socket libraries.
 
