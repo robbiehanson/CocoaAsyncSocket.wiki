@@ -37,7 +37,7 @@ if (![socket connectToHost:@"deusty.com" port:80 error:&err]) // Asynchronous!
 }
 ```
 
-The connect methods are asynchronous. What does this mean? It means when you call the connect methods, they start a background operation to connect to the desired host/port, and then immediately return. This asynchronous background operation will either succeed or fail. Either way, the associated delegate method will be called:
+The connect methods are asynchronous. What does this mean? It means when you call the connect methods, they start a background operation to connect to the desired host/port, and then immediately return. This asynchronous background operation will eventually either succeed or fail. Either way, the associated delegate method will be called:
 
 ```objective-c
 - (void)socket:(GCDAsyncSocket *)sender didConnectToHost:(NSString *)host port:(UInt16)port
