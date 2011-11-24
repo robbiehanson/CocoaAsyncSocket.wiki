@@ -48,7 +48,7 @@ The connect methods are asynchronous. What does this mean? It means when you cal
 
 So if the connect method is asynchronous, why does it return a boolean and error? The only time this method will return NO is if something obvious prevents it from starting the connect operation. For example, if the socket is already connected, or if the delegate was never set.
 
-There are actually a several different connect methods available to you. The afford you different options such as:
+There are actually several different connect methods available to you. They afford you different options such as:
 
 - Optionally specify a connect timeout.<br/>
   _E.g. Fail if it doesn't connect in 5 seconds_
