@@ -56,7 +56,7 @@ There are actually several different connect methods available to you. They affo
 - Optionally specify the interface to connect with<br/>
   _E.g. Connect using bluetooth, or Connect using WiFi regardless of whether a wired connection is available._
 
-- Supply a raw socket address instead of a name/port pair
+- Supply a raw socket address instead of a name/port pair<br/>
   _E.g. I resolved an address using NSNetService, and I just want to connect to that address._
 
 ### Reading & Writing
