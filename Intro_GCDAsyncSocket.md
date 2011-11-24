@@ -2,7 +2,7 @@
 
 This page provides an introduction to the library.
 
-### Initialization
+## Initialization
 
 The most common way to initialize an instance is simply like this:
 ```objective-c
@@ -15,13 +15,13 @@ Setting a delegate is likely a familiar operation. However, providing a delegate
 
 GCDAsyncSocket, on the other hand, was designed for performance. It allows you to receive delegate callbacks on dedicated gcd queues of your choosing. This allows it to be used in high-performance servers, and can support thousands upon thousands of concurrent connections. But it also helps in typical applications. Want your UI to be a bit snappier? Ever considered moving that network processing code off the UI thread? Even today's mobile devices have multiple CPU cores... perhaps it's time to start taking advantage of them.
 
-### Configuration
+## Configuration
 
 Most of the time no configuration is necessary. There are various configuration options (as described in the header file), but they're mainly for advanced use cases.
 
 Note: Security (TLS/SSL) is something you setup later. These protocols actually run on **top** of TCP (they're not part of TCP itself.)
 
-### Connecting
+## Connecting
 
 The most common way to connect is:
 ```objective-c
@@ -55,7 +55,7 @@ There are actually several different connect methods available to you. They affo
 - Supply a raw socket address instead of a name/port pair<br/>
   _E.g. I resolved an address using NSNetService, and I just want to connect to that address._
 
-### Reading & Writing
+## Reading & Writing
 
 One of the best features of the library is "queued read/write operations". What does that mean? A quick code example may explain it best:
 ```objective-c
@@ -193,7 +193,7 @@ Well the HTTP protocol explains how. Each line in the header is terminated with 
 
 I've listed 2 available read methods. There are close to 10 different read methods available. They provide more advanced options such as specifying a maxLength, or providing your own read buffer.
 
-### Writing a server
+## Writing a server
 
 GCDAsyncSocket also allows you to create a server, and accept incoming connections. It looks something like this:
 ```objective-c
