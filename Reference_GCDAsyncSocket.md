@@ -230,12 +230,14 @@ Updated and maintained by Deusty Designs and the Mac development community.
 
 GCDAsyncSocket is asynchronous. So for most methods, when you initiate an action on a socket (connecting, accepting, reading, writing) the method will return immediately, and the result of the action will be returned to you via the corresponding delegate method.
 
+<br/>
 **socket: didConnectToHost: port:**
 
 ` - (void)socket:(GCDAsyncSocket *)sock didConnectToHost:(NSString *)host port:(UInt16)port `
 
 > Called when a socket connects and is ready to start reading and writing. The host parameter will be an IP address, not a DNS name.
 
+<br/>
 **socket: didReadData: withTag:**
 
 ` - (void)socket:(GCDAsyncSocket *)sock didReadData:(NSData *)data withTag:(long)tag `
@@ -244,7 +246,8 @@ GCDAsyncSocket is asynchronous. So for most methods, when you initiate an action
 
 > The tag parameter is the tag you passed when you requested the read operation. For example, in the readDataWithTimeout:tag: method.
 
-#### socket: didReadPartialDataOfLength: tag:
+<br/>
+**socket: didReadPartialDataOfLength: tag:**
 
 ` - (void)socket:(GCDAsyncSocket *)sock didReadPartialDataOfLength:(NSUInteger)partialLength tag:(long)tag `
 
@@ -252,13 +255,14 @@ GCDAsyncSocket is asynchronous. So for most methods, when you initiate an action
 
 > The tag parameter is the tag you passed when you requested the read operation. For example, in the readDataToLength:withTimeout:tag: method.
 
-#### socket: shouldTimeoutReadWithTag: elapsed: bytesDone:
+<br/>
+**socket: shouldTimeoutReadWithTag: elapsed: bytesDone:**
 
-~~~~ {.prettyprint}
+```objective-c
 - (NSTimeInterval)socket:(GCDAsyncSocket *)sock shouldTimeoutReadWithTag:(long)tag
                                                                  elapsed:(NSTimeInterval)elapsed
                                                                bytesDone:(NSUInteger)length
-~~~~
+```
 
 > Called if a read operation has reached its timeout without completing. This method allows you to optionally extend the timeout. If you return a positive time interval (\> 0) the read's timeout will be extended by the given amount. If you don't implement this method, or return a non-positive time interval (<= 0) the read will timeout as usual.
 
@@ -266,7 +270,8 @@ GCDAsyncSocket is asynchronous. So for most methods, when you initiate an action
 
 > Note that this method may be called multiple times for a single read if you return positive numbers.
 
-#### socket: didWriteDataWithTag:
+<br/>
+**socket: didWriteDataWithTag:**
 
 ` - (void)socket:(GCDAsyncSocket *)sock didWriteDataWithTag:(long)tag `
 
@@ -274,7 +279,8 @@ GCDAsyncSocket is asynchronous. So for most methods, when you initiate an action
 
 > The tag parameter is the tag you passed when you requested the write operation For example, in the writeData:withTimeout:tag: method.
 
-#### socket: didWritePartialDataOfLength: tag:
+<br/>
+**socket: didWritePartialDataOfLength: tag:**
 
 ` - (void)socket:(GCDAsyncSocket *)sock didWritePartialDataOfLength:(NSUInteger)partialLength tag:(long)tag `
 
@@ -282,13 +288,14 @@ GCDAsyncSocket is asynchronous. So for most methods, when you initiate an action
 
 > The tag parameter is the tag you passed when you requested the write operation For example, in the writeData:withTimeout:tag: method.
 
-#### socket: shouldTimeoutWriteWithTag: elapsed: bytesDone:
+<br/>
+**socket: shouldTimeoutWriteWithTag: elapsed: bytesDone:**
 
-~~~~ {.prettyprint}
+```objective-c
 - (NSTimeInterval)socket:(GCDAsyncSocket *)sock shouldTimeoutWriteWithTag:(long)tag
                                                                   elapsed:(NSTimeInterval)elapsed
                                                                 bytesDone:(NSUInteger)length;
-~~~~
+```
 
 > Called if a write operation has reached its timeout without completing. This method allows you to optionally extend the timeout. If you return a positive time interval (\> 0) the write's timeout will be extended by the given amount. If you don't implement this method, or return a non-positive time interval (<= 0) the write will timeout as usual.
 
@@ -296,7 +303,8 @@ GCDAsyncSocket is asynchronous. So for most methods, when you initiate an action
 
 > Note that this method may be called multiple times for a single write if you return positive numbers.
 
-#### socketDidSecure:
+<br/>
+**socketDidSecure:**
 
 ` - (void)socketDidSecure:(GCDAsyncSocket *)sock `
 
@@ -306,7 +314,8 @@ GCDAsyncSocket is asynchronous. So for most methods, when you initiate an action
 
 > See Apple's SecureTransport.h file in Security.framework for the list of SSL error codes and their meaning.
 
-#### socket: didAcceptNewSocket:
+<br/>
+**socket: didAcceptNewSocket:**
 
 ` - (void)socket:(GCDAsyncSocket *)sock didAcceptNewSocket:(GCDAsyncSocket *)newSocket `
 
