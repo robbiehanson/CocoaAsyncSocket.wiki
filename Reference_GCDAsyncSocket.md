@@ -224,7 +224,7 @@ Updated and maintained by Deusty Designs and the Mac development community.
 -   [LFData](#LFData)
 -   [ZeroData](#ZeroData)
 
-* * * * 
+* * * 
 
 ## Delegate Methods
 
@@ -327,7 +327,8 @@ GCDAsyncSocket is asynchronous. So for most methods, when you initiate an action
 
 > By default the socket will create its own internal socket queue to operate on. This is configurable by implementing the newSocketQueueForConnectionFromAddress:onSocket: method.
 
-#### newSocketQueueForConnectionFromAddress: onSocket:
+<br/>
+**newSocketQueueForConnectionFromAddress: onSocket:**
 
 ` - (dispatch_queue_t)newSocketQueueForConnectionFromAddress:(NSData *)address onSocket:(GCDAsyncSocket *)sock; `
 
@@ -337,20 +338,21 @@ GCDAsyncSocket is asynchronous. So for most methods, when you initiate an action
 
 > Thus you could do something like this in the implementation:
 
-~~~~ {.prettyprint}
+```objective-c
 return dispatch_queue_create("MyQueue", NULL);
-~~~~
+```
 
 > If you are placing multiple sockets on the same queue, then care should be taken to increment the retain count each time this method is invoked.
 
 > For example, your implementation might look something like this:
 
-~~~~ {.prettyprint}
+```objective-c
 dispatch_retain(myExistingQueue);
 return myExistingQueue;
-~~~~
+```
 
-#### socketDidCloseReadStream:
+<br/>
+**socketDidCloseReadStream:**
 
 ` - (void)socketDidCloseReadStream:(GCDAsyncSocket *)sock `
 
@@ -358,7 +360,8 @@ return myExistingQueue;
 
 > This delegate method is only called if autoDisconnectOnClosedReadStream has been set to NO. See the discussion on the autoDisconnectOnClosedReadStream method for more information.
 
-#### socketDidDisconnect: withError:
+<br/>
+**socketDidDisconnect: withError:**
 
 ` - (void)socketDidDisconnect:(GCDAsyncSocket *)sock withError:(NSError *)error `
 
@@ -366,9 +369,7 @@ return myExistingQueue;
 
 > If you call the disconnect method, and the socket wasn't already disconnected, this delegate method will be called before the disconnect method returns. (Since the disconnect method is synchronous.)
 
-* * * * *
-
-* * * * *
+* * *
 
 ### Initialization
 
@@ -380,25 +381,29 @@ The socket queue is the dispatch queue that the GCDAsyncSocket instance operates
 
 The delegate queue and socket queue can optionally be the same.
 
-#### init
+<br/>
+**init**
 
 ` - (id)init `
 
 > Invokes the designated initializer with nil values. You will need to set the delegate and delegateQueue before using the socket.
 
-#### initWithSocketQueue:
+<br/>
+**initWithSocketQueue:**
 
 ` - (id)initWithSocketQueue:(dispatch_queue_t)sq `
 
 > Invokes the designated initializer with the given socketQueue. You will need to set the delegate and delegateQueue before using the socket.
 
-#### initWithDelegate: delegateQueue:
+<br/>
+**initWithDelegate: delegateQueue:**
 
 ` - (id)initWithDelegate:(id)aDelegate delegateQueue:(dispatch_queue_t)dq `
 
 > Invokes the designated initializer with the given delegate and delegateQueue.
 
-#### initWithDelegate: delegateQueue: socketQueue:
+<br/>
+**initWithDelegate: delegateQueue: socketQueue:**
 
 ` - (id)initWithDelegate:(id)aDelegate delegateQueue:(dispatch_queue_t)dq socketQueue:(dispatch_queue_t)sq `
 
@@ -410,19 +415,18 @@ The delegate queue and socket queue can optionally be the same.
 
 > The delegate queue and socket queue can optionally be the same.
 
-* * * * *
-
-* * * * *
+* * *
 
 ### Configuration
 
-#### delegate
+**delegate**
 
 ` - (id)delegate `
 
 > Returns the delegate that is currently set for the socket.
 
-#### setDelegate:
+<br/>
+**setDelegate:**
 
 ` - (void)setDelegate:(id)delegate `
 
@@ -430,25 +434,29 @@ The delegate queue and socket queue can optionally be the same.
 
 > It is recommended that you nilify a socket's delegate before releasing the socket. See the disconnect method for more information.
 
-#### delegateQueue
+<br/>
+**delegateQueue**
 
 ` - (dispatch_queue_t)delegateQueue `
 
 > Returns the delegateQueue that is currently set for the socket. All delegate methods will be invoked asynchronously on this queue.
 
-#### setDelegateQueue:
+<br/>
+**setDelegateQueue:**
 
 ` - (void)setDelegateQueue:(dispatch_queue_t)delegateQueue `
 
 > Sets the delegateQueue for the socket. After invoking this method, all future delegate methods will be dispatched on the given delegate queue.
 
-#### getDelegate: delegateQueue:
+<br/>
+**getDelegate: delegateQueue:**
 
 ` - (void)getDelegate:(id *)delegatePtr delegateQueue:(dispatch_queue_t *)delegateQueuePtr `
 
 > The delegate and delegateQueue often go hand-in-hand. This method provides a thread-safe way to get the current delegate configuration (both the delegate and its queue) in one operation.
 
-#### setDelegate: delegateQueue:
+<br/>
+**setDelegate: delegateQueue:**
 
 ` - (void)setDelegate:(id)delegate delegateQueue:(dispatch_queue_t)delegateQueue `
 
@@ -456,11 +464,12 @@ The delegate queue and socket queue can optionally be the same.
 
 > If you plan to change both the delegate and delegateQueue, this method is the preferred way to do so.
 
-#### autoDisconnectOnClosedReadStream
+<br/>
+**autoDisconnectOnClosedReadStream**
 
 ` - (BOOL)autoDisconnectOnClosedReadStream `
 
-> Traditionally sockets are not closed until the conversation is over. However, it is technically possible for the remote enpoint to close its write stream. Our socket would then be notified that there is no more data to be read, but our socket would still be writeable and the remote endpoint could continue to receive our data.
+> Traditionally sockets are not closed until the conversation is over. However, it is technically possible for the remote endpoint to close its write stream. Our socket would then be notified that there is no more data to be read, but our socket would still be writeable and the remote endpoint could continue to receive our data.
 
 > The argument for this confusing functionality stems from the idea that a client could shut down its write stream after sending a request to the server, thus notifying the server there are to be no further requests. In practice, however, this technique did little to help server developers.
 
@@ -472,13 +481,15 @@ The delegate queue and socket queue can optionally be the same.
 
 > The default value is YES.
 
-#### setAutoDisconnectOnClosedReadStream:
+<br/>
+**setAutoDisconnectOnClosedReadStream:**
 
 ` - (void)setAutoDisconnectOnClosedReadStream:(BOOL)flag `
 
 > Sets the autoDisconnectOnClosedReadStream configuration option. See the discussion above for the autoDisconnectOnClosedReadStream method.
 
-#### isIPv4Enabled
+<br/>
+**isIPv4Enabled**
 
 ` - (BOOL)isIPv4Enabled `
 
@@ -488,7 +499,8 @@ The delegate queue and socket queue can optionally be the same.
 
 > For outgoing connections, this means GCDAsyncSocket can connect to remote hosts running either protocol. If a DNS lookup returns only IPv4 results, GCDAsyncSocket will automatically use IPv4. If a DNS lookup returns only IPv6 results, GCDAsyncSocket will automatically use IPv6. If a DNS lookup returns both IPv4 and IPv6 results, the preferred protocol will be chosen. By default, the preferred protocol is IPv4, but may be configured as desired.
 
-#### setIPv4Enabled:
+<br/>
+**setIPv4Enabled:**
 
 ` - (void)setIPv4Enabled:(BOOL)flag `
 
@@ -496,7 +508,8 @@ The delegate queue and socket queue can optionally be the same.
 
 > Note: Changing this property on a socket that is already connected or accepting connections does not affect the current socket. It will only affect future connections (after the current socket has been disconnected). Once set, the preference will affect all future connections on the GCDAsyncSocket instance.
 
-#### isIPv6Enabled
+<br/>
+**isIPv6Enabled**
 
 ` - (BOOL)isIPv6Enabled `
 
@@ -506,7 +519,8 @@ The delegate queue and socket queue can optionally be the same.
 
 > For outgoing connections, this means GCDAsyncSocket can connect to remote hosts running either protocol. If a DNS lookup returns only IPv4 results, GCDAsyncSocket will automatically use IPv4. If a DNS lookup returns only IPv6 results, GCDAsyncSocket will automatically use IPv6. If a DNS lookup returns both IPv4 and IPv6 results, the preferred protocol will be chosen. By default, the preferred protocol is IPv4, but may be configured as desired.
 
-#### setIPv6Enabled:
+<br/>
+**setIPv6Enabled:**
 
 ` - (void)setIPv6Enabled:(BOOL)flag `
 
@@ -514,21 +528,21 @@ The delegate queue and socket queue can optionally be the same.
 
 > Note: Changing this property on a socket that is already connected or accepting connections does not affect the current socket. It will only affect future connections (after the current socket has been disconnected). Once set, the preference will affect all future connections on the GCDAsyncSocket instance.
 
-==== isIPv4PreferredOverIPv6 ===
+<br/>
+**isIPv4PreferredOverIPv6**
 
 ` - (BOOL)isIPv4PreferredOverIPv6 `
 
 > By default, the preferred protocol is IPv4.
 
-#### setPreferIPv4OverIPv6:
+<br/>
+** setPreferIPv4OverIPv6: **
 
 ` - (void)setPreferIPv4OverIPv6:(BOOL)flag `
 
 > Sets the preferred protocol. See the discussions on isIPv4Enabled for more information.
 
-* * * * *
-
-* * * * *
+* * *
 
 ### Accepting
 
@@ -540,7 +554,8 @@ When an incoming connection is accepted, GCDAsyncSocket invokes the following de
 
 Your server code will need to retain the accepted socket (if you want to accept it). Otherwise the newly accepted socket will be deallocated shortly after the delegate method returns (during which time the socketDidDisconnect:withError: may fire.)
 
-#### acceptOnPort: error:
+<br/>
+** acceptOnPort: error: **
 
 ` - (BOOL)acceptOnPort:(UInt16)port error:(NSError **)errPtr `
 
@@ -550,7 +565,8 @@ Your server code will need to retain the accepted socket (if you want to accept 
 
 > This method returns YES if the socket was able to start listening. If an error occurs, this method returns NO and sets the optional errPtr variable. An example of an error might be that no delegate has been set, or the socket is already accepting connections.
 
-#### acceptOnInterface: port: error:
+<br/>
+** acceptOnInterface: port: error: **
 
 ` - (BOOL)acceptOnInterface:(NSString *)interface port:(UInt16)port error:(NSError **)errPtr `
 
