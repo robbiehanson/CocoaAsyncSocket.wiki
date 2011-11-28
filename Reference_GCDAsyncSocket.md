@@ -1,18 +1,22 @@
-
 GCDAsyncSocket is a TCP socket library built upon Grand Central Dispatch. The project also contains a RunLoop based version, as well as UDP socket libraries.
 
 The CocoaAsyncSocket project is a mature open source framework that has been around since 2003. As such it has benefitted from a wide variety of networking developers who have submitted code or suggested features. The goal of the project is to create powerful yet easy to use socket libraries.
 
 Specific features of GCDAsyncSocket include:
 
--   Classic delegate-style support. All of the following result in calls to your delegate method: connections, accepts, read completions, write completions, progress, disconnections, errors, etc. The delegate methods include a socket parameter, allowing you to distinguish between many instances.
--   Delegate dispatch. Every delegate method is invoked on a configurable dispatch\_queue. This allows for parallel socket IO and data processing, as well as easy thread-safety.
--   Queued non-blocking reads and writes, with optional timeouts. You tell it what to read or write, and it will call you when it's done.
--   Automatic socket acceptance. If you tell it to accept connections, it will call you with new instances of itself for each connection. You can, of course, disconnect them immediately.
+-   Classic delegate-style support.<br/>
+  _All of the following result in calls to your delegate method: connections, accepts, read completions, write completions, progress, disconnections, errors, etc. The delegate methods include a socket parameter, allowing you to distinguish between many instances._
+-   Delegate dispatch.<br/>
+  _Every delegate method is invoked on a configurable dispatch\_queue. This allows for parallel socket IO and data processing, as well as easy thread-safety._
+-   Queued non-blocking reads and writes, with optional timeouts.<br/>
+  _You tell it what to read or write, and it will call you when it's done._
+-   Automatic socket acceptance.<br/>
+  _If you tell it to accept connections, it will call you with new instances of itself for each connection. You can, of course, disconnect them immediately._
 -   Automatic support for IPv4 and IPv6.
 -   SSL/TLS support.
 -   Built upon the latest technologies such as kqueues and GCD.
--   Self-contained in one class. You don't need to muck around with streams or sockets. The class handles all of that.
+-   Self-contained in one class.<br/>
+  _You don't need to muck around with streams or sockets. The class handles all of that._
 
 One of the more powerful features of GCDAsyncSocket is its queued architecture. This allows you to control the socket when it is convenient for YOU, and not when the socket tells you it's ready. A few examples:
 
@@ -368,7 +372,7 @@ return myExistingQueue;
 
 * * *
 
-### Initialization
+## Initialization
 
 GCDAsyncSocket uses the standard delegate paradigm, but executes all delegate callbacks on a given delegate dispatch queue. This allows for maximum concurrency, while at the same time providing easy thread safety.
 
@@ -414,8 +418,9 @@ The delegate queue and socket queue can optionally be the same.
 
 * * *
 
-### Configuration
+## Configuration
 
+<br/>
 **delegate**
 
 ` - (id)delegate `
@@ -533,7 +538,7 @@ The delegate queue and socket queue can optionally be the same.
 > By default, the preferred protocol is IPv4.
 
 <br/>
-** setPreferIPv4OverIPv6: **
+**setPreferIPv4OverIPv6:**
 
 ` - (void)setPreferIPv4OverIPv6:(BOOL)flag `
 
@@ -541,18 +546,19 @@ The delegate queue and socket queue can optionally be the same.
 
 * * *
 
-### Accepting
+## Accepting
 
 Once one of the accept or connect methods are called, the GCDAsyncSocket instance is locked in and the other accept/connect methods can't be called without disconnecting the socket first.
 
 When an incoming connection is accepted, GCDAsyncSocket invokes the following delegate methods (in chronological order):
-1.  newSocketQueueForConnectionFromAddress:onSocket:
-2.  socket:didAcceptNewSocket:
+
+1. newSocketQueueForConnectionFromAddress:onSocket:
+2. socket:didAcceptNewSocket:
 
 Your server code will need to retain the accepted socket (if you want to accept it). Otherwise the newly accepted socket will be deallocated shortly after the delegate method returns (during which time the socketDidDisconnect:withError: may fire.)
 
 <br/>
-** acceptOnPort: error: **
+**acceptOnPort: error:**
 
 ` - (BOOL)acceptOnPort:(UInt16)port error:(NSError **)errPtr `
 
@@ -563,7 +569,7 @@ Your server code will need to retain the accepted socket (if you want to accept 
 > This method returns YES if the socket was able to start listening. If an error occurs, this method returns NO and sets the optional errPtr variable. An example of an error might be that no delegate has been set, or the socket is already accepting connections.
 
 <br/>
-** acceptOnInterface: port: error: **
+**acceptOnInterface: port: error:**
 
 ` - (BOOL)acceptOnInterface:(NSString *)interface port:(UInt16)port error:(NSError **)errPtr `
 
@@ -579,15 +585,14 @@ Your server code will need to retain the accepted socket (if you want to accept 
 
 > This method returns YES if the socket was able to start listening. If an error occurs, this method returns NO and sets the optional errPtr variable. An example of an error might be that no delegate has been set, or the requested interface cannot be found.
 
-* * * * *
+* * *
 
-* * * * *
-
-### Connecting
+## Connecting
 
 Once one of the accept or connect methods are called, the GCDAsyncSocket instance is locked in and the other accept/connect methods can't be called without disconnecting the socket first.
 
-#### connectToHost: onPort: error:
+<br/>
+**connectToHost: onPort: error:**
 
 ` - (BOOL)connectToHost:(NSString *)host onPort:(UInt16)port error:(NSError **)errPtr `
 
@@ -597,7 +602,8 @@ Once one of the accept or connect methods are called, the GCDAsyncSocket instanc
 
 > Returns YES if the asynchronous connection attempt was started. Returns NO If an error was detected with the request and sets the optional errPtr variable.
 
-#### connectToHost: onPort: withTimeout: error:
+<br/>
+**connectToHost: onPort: withTimeout: error:**
 
 ` - (BOOL)connectToHost:(NSString *)host onPort:(UInt16)port withTimeout:(NSTimeInterval)timeout error:(NSError **)errPtr `
 
@@ -605,15 +611,16 @@ Once one of the accept or connect methods are called, the GCDAsyncSocket instanc
 
 > This method invokes connectToHost:onPort:viaInterface:withTimeout:error: and uses the default interface.
 
-#### connectToHost: onPort: viaInterface: withTimeout: error:
+<br/>
+**connectToHost: onPort: viaInterface: withTimeout: error:**
 
-~~~~ {.prettyprint}
+```objective-c
 - (BOOL)connectToHost:(NSString *)host
                onPort:(UInt16)port
          viaInterface:(NSString *)interface
           withTimeout:(NSTimeInterval)timeout
                 error:(NSError **)errPtr
-~~~~
+```
 
 > Connects to the given host & port, via the optional interface, with an optional timeout.
 
@@ -627,11 +634,9 @@ Once one of the accept or connect methods are called, the GCDAsyncSocket instanc
 
 > Since this class supports queued reads and writes, you can immediately start reading and/or writing. All read/write operations will be queued, and upon socket connection, the operations will be dequeued and processed in order.
 
-* * * * *
+* * *
 
-* * * * *
-
-### Reading
+## Reading
 
 The read methods won't block (they are asynchronous). When a read is complete the socket:didReadData:withTag: delegate method is called.
 
@@ -641,7 +646,8 @@ The tag is for your convenience. The tag you pass to the read operation is the t
 
 You can invoke multiple read methods back-to-back. The reads will queued in request order, and will be dequeued and executed serially.
 
-#### readDataWithTimeout: tag:
+<br/>
+**readDataWithTimeout: tag:**
 
 ` - (void)readDataWithTimeout:(NSTimeInterval)timeout tag:(long)tag `
 
@@ -651,14 +657,15 @@ You can invoke multiple read methods back-to-back. The reads will queued in requ
 
 > The tag is for your convenience. The tag you pass to the read operation is the tag that is passed back to you in the socket:didReadData:withTag: delegate callback.
 
-#### readDataWithTimeout: buffer: bufferOffset: tag:
+<br/>
+**readDataWithTimeout: buffer: bufferOffset: tag:**
 
-~~~~ {.prettyprint}
+```objective-c
 - (void)readDataWithTimeout:(NSTimeInterval)timeout
                      buffer:(NSMutableData *)buffer
                bufferOffset:(NSUInteger)offset
                         tag:(long)tag;
-~~~~
+```
 
 > Reads the first available bytes that become available on the socket. The bytes will be appended to the given byte buffer starting at the given offset. The given buffer will automatically be increased in size if needed.
 
@@ -672,15 +679,16 @@ You can invoke multiple read methods back-to-back. The reads will queued in requ
 
 > The tag is for your convenience. The tag you pass to the read operation is the tag that is passed back to you in the onSocket:didReadData:withTag: delegate callback.
 
-#### readDataWithTimeout: buffer: bufferOffset: maxLength: tag:
+<br/>
+**readDataWithTimeout: buffer: bufferOffset: maxLength: tag:**
 
-~~~~ {.prettyprint}
+```objective-c
 - (void)readDataWithTimeout:(NSTimeInterval)timeout
                      buffer:(NSMutableData *)buffer
                bufferOffset:(NSUInteger)offset
                   maxLength:(NSUInteger)length
                         tag:(long)tag;
-~~~~
+```
 
 > Reads the first available bytes that become available on the socket. The bytes will be appended to the given byte buffer starting at the given offset. The given buffer will automatically be increased in size if needed. A maximum of length bytes will be read.
 
@@ -694,7 +702,8 @@ You can invoke multiple read methods back-to-back. The reads will queued in requ
 
 > The tag is for your convenience. The tag you pass to the read operation is the tag that is passed back to you in the onSocket:didReadData:withTag: delegate callback.
 
-#### readDataToLength: withTimeout: tag:
+<br/>
+**readDataToLength: withTimeout: tag:**
 
 ` - (void)readDataToLength:(NSUInteger)length withTimeout:(NSTimeInterval)timeout tag:(long)tag `
 
@@ -706,15 +715,16 @@ You can invoke multiple read methods back-to-back. The reads will queued in requ
 
 > The tag is for your convenience. The tag you pass to the read operation is the tag that is passed back to you in the onSocket:didReadData:withTag: delegate callback.
 
-#### readDataToLength: withTimeout: buffer: bufferOffset: tag:
+<br/>
+**readDataToLength: withTimeout: buffer: bufferOffset: tag:**
 
-~~~~ {.prettyprint}
+```objective-c
 - (void)readDataToLength:(NSUInteger)length
              withTimeout:(NSTimeInterval)timeout
                   buffer:(NSMutableData *)buffer
             bufferOffset:(NSUInteger)offset
                      tag:(long)tag;
-~~~~
+```
 
 > Reads the given number of bytes. The bytes will be appended to the given byte buffer starting at the given offset. The given buffer will automatically be increased in size if needed.
 
@@ -728,7 +738,8 @@ You can invoke multiple read methods back-to-back. The reads will queued in requ
 
 > The tag is for your convenience. The tag you pass to the read operation is the tag that is passed back to you in the onSocket:didReadData:withTag: delegate callback
 
-#### readDataToData: withTimeout: tag:
+<br/>
+**readDataToData: withTimeout: tag:**
 
 ` - (void)readDataToData:(NSData *)data withTimeout:(NSTimeInterval)timeout tag:(long)tag `
 
@@ -742,15 +753,16 @@ You can invoke multiple read methods back-to-back. The reads will queued in requ
 
 > To read a line from the socket, use the line separator (e.g. CRLF for HTTP) as the "data" parameter. Note that this method is not character-set aware, so if a separator can occur naturally as part of the encoding for a character, the read will prematurely end.
 
-#### readDataToData: withTimeout: buffer: bufferOffset: tag:
+<br/>
+**readDataToData: withTimeout: buffer: bufferOffset: tag:**
 
-~~~~ {.prettyprint}
+```objective-c
 - (void)readDataToData:(NSData *)data
            withTimeout:(NSTimeInterval)timeout
                 buffer:(NSMutableData *)buffer
           bufferOffset:(NSUInteger)offset
                    tag:(long)tag;
-~~~~
+```
 
 > Reads bytes until (and including) the passed "data" parameter, which acts as a separator. The bytes will be appended to the given byte buffer starting at the given offset. The given buffer will automatically be increased in size if needed.
 
@@ -766,15 +778,15 @@ You can invoke multiple read methods back-to-back. The reads will queued in requ
 
 > To read a line from the socket, use the line separator (e.g. CRLF for HTTP) as the "data" parameter. Note that this method is not character-set aware, so if a separator can occur naturally as part of the encoding for a character, the read will prematurely end.
 
-#### readDataToData: withTimeout: maxLength: tag:
+<br/>
+**readDataToData: withTimeout: maxLength: tag:**
 
-~~~~ {.prettyprint}
- 
+```objective-c
 - (void)readDataToData:(NSData *)data
            withTimeout:(NSTimeInterval)timeout
              maxLength:(NSUInteger)length
                    tag:(long)tag;
-~~~~
+```
 
 > Reads bytes until (and including) the passed "data" parameter, which acts as a separator.
 
@@ -788,16 +800,17 @@ You can invoke multiple read methods back-to-back. The reads will queued in requ
 
 > To read a line from the socket, use the line separator (e.g. CRLF for HTTP) as the "data" parameter. Note that this method is not character-set aware, so if a separator can occur naturally as part of the encoding for a character, the read will prematurely end.
 
-#### readDataToData: withTimeout: buffer: bufferOffset: maxLength: tag:
+<br/>
+**readDataToData: withTimeout: buffer: bufferOffset: maxLength: tag:**
 
-~~~~ {.prettyprint}
+```objective-c
 - (void)readDataToData:(NSData *)data
            withTimeout:(NSTimeInterval)timeout
                 buffer:(NSMutableData *)buffer
           bufferOffset:(NSUInteger)offset
              maxLength:(NSUInteger)length
                    tag:(long)tag;
-~~~~
+```
 
 > Reads bytes until (and including) the passed "data" parameter, which acts as a separator. The bytes will be appended to the given byte buffer starting at the given offset. The given buffer will automatically be increased in size if needed. A maximum of length bytes will be read.
 
@@ -815,11 +828,9 @@ You can invoke multiple read methods back-to-back. The reads will queued in requ
 
 > To read a line from the socket, use the line separator (e.g. CRLF for HTTP, see below) as the "data" parameter. Note that this method is not character-set aware, so if a separator can occur naturally as part of the encoding for a character, the read will prematurely end.
 
-* * * * *
+* * *
 
-* * * * *
-
-### Writing
+## Writing
 
 The write method won't block (it is asynchronous). When a write is complete the socket:didWriteDataWithTag: delegate method is called.
 
@@ -829,7 +840,8 @@ The tag is for your convenience. The tag you pass to the write operation is the 
 
 You can invoke multiple write methods back-to-back. The writes will be queued in request order, and will be dequeued and executed serially.
 
-#### writeData: withTimeout: tag:
+<br/>
+**writeData: withTimeout: tag:**
 
 ` - (void)writeData:(NSData *)data withTimeout:(NSTimeInterval)timeout tag:(long)tag `
 
@@ -839,13 +851,12 @@ You can invoke multiple write methods back-to-back. The writes will be queued in
 
 > If the timeout value is negative, the write operation will not use a timeout. If the timeout is zero, the write operation will timeout if all the data cannot immediately be written to the socket at the time the write operation is dequeued.
 
-* * * * *
+* * *
 
-* * * * *
+## Diagnostics
 
-### Diagnostics
-
-#### isDisconnected
+<br/>
+**isDisconnected**
 
 ` - (BOOL)isDisconnected `
 
@@ -853,7 +864,8 @@ You can invoke multiple write methods back-to-back. The writes will be queued in
 
 > A disconnected socket may be recycled. That is, it can used again for connecting or listening.
 
-#### connectedHost
+<br/>
+**connectedHost**
 
 ` - (NSString *)connectedHost `
 
@@ -861,7 +873,8 @@ You can invoke multiple write methods back-to-back. The writes will be queued in
 
 > If the socket is not connected, returns nil.
 
-#### connectedPort
+<br/>
+**connectedPort**
 
 ` - (UInt16)connectedPort `
 
@@ -869,7 +882,8 @@ You can invoke multiple write methods back-to-back. The writes will be queued in
 
 > If the socket is not connected, returns 0.
 
-#### localHost
+<br/>
+**localHost**
 
 ` - (NSString *)localHost `
 
@@ -877,7 +891,8 @@ You can invoke multiple write methods back-to-back. The writes will be queued in
 
 > If the socket is not connected, returns nil.
 
-#### localPort
+<br/>
+**localPort**
 
 ` - (UInt16)localPort `
 
@@ -885,7 +900,8 @@ You can invoke multiple write methods back-to-back. The writes will be queued in
 
 > If the socket is not connected, returns 0.
 
-#### connectedAddress
+<br/>
+**connectedAddress**
 
 ` - (NSData *)connectedAddress `
 
@@ -893,7 +909,8 @@ You can invoke multiple write methods back-to-back. The writes will be queued in
 
 > If the socket is not connected, returns nil.
 
-#### localAddress
+<br/>
+**localAddress**
 
 ` - (NSData *)localAddress `
 
@@ -901,7 +918,8 @@ You can invoke multiple write methods back-to-back. The writes will be queued in
 
 > If the socket is not connected, returns nil.
 
-#### isIPv4
+<br/>
+**isIPv4**
 
 ` - (BOOL)isIPv4 `
 
@@ -911,7 +929,8 @@ You can invoke multiple write methods back-to-back. The writes will be queued in
 
 > For server sockets (those that accept incoming connections via accept...) the socket may be both IPv4 and IPv6. This allows a server to automatically support both protocols.
 
-#### isIPv6
+<br/>
+**isIPv6**
 
 ` - (BOOL)isIPv6 `
 
@@ -921,13 +940,12 @@ You can invoke multiple write methods back-to-back. The writes will be queued in
 
 > For server sockets (those that accept incoming connections via accept...) the socket may be both IPv4 and IPv6. This allows a server to automatically support both protocols.
 
-* * * * *
+* * *
 
-* * * * *
+## Disconnecting
 
-### Disconnecting
-
-#### disconnect
+<br/>
+**disconnect**
 
 ` - (void)disconnect `
 
@@ -937,13 +955,14 @@ You can invoke multiple write methods back-to-back. The writes will be queued in
 
 > Please note the recommended way of releasing a GCDAsyncSocket instance (e.g. in a dealloc method)
 
-~~~~ {.prettyprint}
+```objective-c
 [asyncSocket setDelegate:nil delegateQueue:NULL];
 [asyncSocket disconnect];
 [asyncSocket release];
-~~~~
+```
 
-#### disconnectAfterReading
+<br/>
+**disconnectAfterReading**
 
 ` - (void)disconnectAfterReading `
 
@@ -951,7 +970,8 @@ You can invoke multiple write methods back-to-back. The writes will be queued in
 
 > After calling this method, the read and write methods will do nothing. The socket will disconnect even if there are still pending writes.
 
-#### disconnectAfterWriting
+<br/>
+**disconnectAfterWriting**
 
 ` - (void)disconnectAfterWriting `
 
@@ -959,7 +979,8 @@ You can invoke multiple write methods back-to-back. The writes will be queued in
 
 > After calling this method, the read and write methods will do nothing. The socket will disconnect even if there are still pending reads.
 
-#### disconnectAfterReadingAndWriting
+<br/>
+**disconnectAfterReadingAndWriting**
 
 ` - (void)disconnectAfterReadingAndWriting `
 
@@ -967,13 +988,12 @@ You can invoke multiple write methods back-to-back. The writes will be queued in
 
 > After calling this, the read and write methods will do nothing.
 
-* * * * *
+* * *
 
-* * * * *
+## Security
 
-### Security
-
-#### startTLS:
+<br/>
+**startTLS:**
 
 ` - (void)startTLS:(NSDictionary *)tlsSettings `
 
@@ -1006,13 +1026,12 @@ You can invoke multiple write methods back-to-back. The writes will be queued in
 
 > Note: The SSL/TLS support is implemented using Apple's Secure Transport framework. This means you actually have access to a much wider array of security options. Except on iOS, where Apple has decided to make Secure Transport a private framework. So on iOS you're stuck with what's available via CFStream.
 
-* * * * *
+* * *
 
-* * * * *
+## Advanced
 
-### Advanced
-
-#### performBlock:
+<br/>
+**performBlock:**
 
 ` - (void)performBlock:(dispatch_block_t)block `
 
@@ -1031,7 +1050,8 @@ You can invoke multiple write methods back-to-back. The writes will be queued in
 
 > If you save references to any protected variables and use them outside the block, you do so at your own peril.
 
-#### socketFD
+<br/>
+**socketFD**
 
 ` - (int)socketFD `
 
@@ -1043,7 +1063,8 @@ You can invoke multiple write methods back-to-back. The writes will be queued in
 
 > Returns -1 if the socket is disconnected.
 
-#### socket4FD
+<br/>
+**socket4FD**
 
 ` - (int)socket4FD `
 
@@ -1055,7 +1076,8 @@ You can invoke multiple write methods back-to-back. The writes will be queued in
 
 > Returns -1 if the socket is disconnected, or if IPv4 is not being used.
 
-#### socket6FD
+<br/>
+**socket6FD**
 
 ` - (int)socket6FD `
 
@@ -1067,7 +1089,8 @@ You can invoke multiple write methods back-to-back. The writes will be queued in
 
 > Returns -1 if the socket is disconnected, or if IPv6 is not being used.
 
-#### readStream
+<br/>
+**readStream**
 
 ` - (CFReadStreamRef)readStream `
 
@@ -1079,7 +1102,8 @@ You can invoke multiple write methods back-to-back. The writes will be queued in
 
 > Note: Apple has decided to keep the SecureTransport framework private is iOS. This means the only supplied way to do SSL/TLS is via CFStream or some other API layered on top of it. Thus, in order to provide SSL/TLS support on iOS we are forced to rely on CFStream, instead of the preferred and more powerful SecureTransport. Read/write streams are only created if startTLS has been invoked to start SSL/TLS.
 
-#### writeStream
+<br/>
+**writeStream**
 
 ` - (CFWriteStreamRef)writeStream `
 
@@ -1091,7 +1115,8 @@ You can invoke multiple write methods back-to-back. The writes will be queued in
 
 > Note: Apple has decided to keep the SecureTransport framework private is iOS. This means the only supplied way to do SSL/TLS is via CFStream or some other API layered on top of it. Thus, in order to provide SSL/TLS support on iOS we are forced to rely on CFStream, instead of the preferred and more powerful SecureTransport. Read/write streams are only created if startTLS has been invoked to start SSL/TLS.
 
-#### sslContext
+<br/>
+**sslContext**
 
 ` - (SSLContextRef)sslContext `
 
@@ -1101,13 +1126,12 @@ You can invoke multiple write methods back-to-back. The writes will be queued in
 
 > Provides access to the socket's SSLContext, if SSL/TLS has been started on the socket.
 
-* * * * *
+* * *
 
-* * * * *
+## Utilities
 
-### Utilities
-
-#### hostFromAddress:
+<br/>
+**hostFromAddress:**
 
 ` + (NSString *)hostFromAddress:(NSData *)address `
 
@@ -1119,7 +1143,8 @@ You can invoke multiple write methods back-to-back. The writes will be queued in
 
 > Returns nil if an invalid address is given.
 
-#### portFromAddress:
+<br/>
+**portFromAddress:**
 
 ` + (UInt16)portFromAddress:(NSData *)address `
 
@@ -1131,7 +1156,8 @@ You can invoke multiple write methods back-to-back. The writes will be queued in
 
 > Returns 0 is an invalid address is given.
 
-#### getHost: port: fromAddress:
+<br/>
+**getHost: port: fromAddress:**
 
 ` + (BOOL)getHost:(NSString **)hostPtr port:(UInt16 *)portPtr fromAddress:(NSData *)address `
 
@@ -1143,7 +1169,8 @@ You can invoke multiple write methods back-to-back. The writes will be queued in
 
 > Returns NO if an invalid address is given (in which case neither hostPtr nor portPtr will be modified).
 
-#### CRLFData
+<br/>
+**CRLFData**
 
 ` + (NSData *)CRLFData `
 
@@ -1151,7 +1178,8 @@ You can invoke multiple write methods back-to-back. The writes will be queued in
 
 > A common line separator, for use with the readDataToData:... methods.
 
-#### CRData
+<br/>
+**CRData**
 
 ` + (NSData *)CRData `
 
@@ -1159,7 +1187,8 @@ You can invoke multiple write methods back-to-back. The writes will be queued in
 
 > A common line separator, for use with the readDataToData:... methods.
 
-#### LFData
+<br/>
+**LFData**
 
 ` + (NSData *)LFData `
 
@@ -1167,7 +1196,8 @@ You can invoke multiple write methods back-to-back. The writes will be queued in
 
 > A common line separator, for use with the readDataToData:... methods.
 
-#### ZeroData
+<br/>
+**ZeroData**
 
 ` + (NSData *)ZeroData `
 
