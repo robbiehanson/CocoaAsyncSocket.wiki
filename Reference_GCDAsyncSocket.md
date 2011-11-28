@@ -118,69 +118,69 @@ Updated and maintained by Deusty Designs and the Mac development community.
 
 [Delegate Methods](#Delegate_Methods)
 
--   [socket: didConnectToHost: port:](#socket:_didConnectToHost:_port:)
--   [socket: didReadData: withTag:](#socket:_didReadData:_withTag:)
--   [socket: didReadPartialDataOfLength: tag:](#socket:_didReadPartialDataOfLength:_tag:)
--   [socket: shouldTimeoutReadWithTag: elapsed: bytesDone:](#socket:_shouldTimeoutReadWithTag:_elapsed:_bytesDone:)
--   [socket: didWriteDataWithTag:](#socket:_didWriteDataWithTag:)
--   [socket: didWritePartialDataOfLength: tag:](#socket:_didWritePartialDataOfLength:_tag:)
--   [socket: shouldTimeoutWriteWithTag: elapsed: bytesDone:](#socket:_shouldTimeoutWriteWithTag:_elapsed:_bytesDone:)
--   [socketDidSecure:](#socketDidSecure:)
--   [socket: didAcceptNewSocket:](#socket:_didAcceptNewSocket:)
--   [newSocketQueueForConnectionFromAddress: onSocket:](#newSocketQueueForConnectionFromAddress:_onSocket:)
--   [socketDidCloseReadStream:](#socketDidCloseReadStream:)
--   [socketDidDisconnect:](#socketDidDisconnect:)
+-   [socket: didConnectToHost: port:](#socket_didConnectToHost_port)
+-   [socket: didReadData: withTag:](#socket_didReadData_withTag)
+-   [socket: didReadPartialDataOfLength: tag:](#socket_didReadPartialDataOfLength_tag)
+-   [socket: shouldTimeoutReadWithTag: elapsed: bytesDone:](#socket_shouldTimeoutReadWithTag_elapsed_bytesDone)
+-   [socket: didWriteDataWithTag:](#socket_didWriteDataWithTag)
+-   [socket: didWritePartialDataOfLength: tag:](#socket_didWritePartialDataOfLength_tag)
+-   [socket: shouldTimeoutWriteWithTag: elapsed: bytesDone:](#socket_shouldTimeoutWriteWithTag_elapsed_bytesDone)
+-   [socketDidSecure:](#socketDidSecure)
+-   [socket: didAcceptNewSocket:](#socket_didAcceptNewSocket)
+-   [newSocketQueueForConnectionFromAddress: onSocket:](#newSocketQueueForConnectionFromAddress_onSocket)
+-   [socketDidCloseReadStream:](#socketDidCloseReadStream)
+-   [socketDidDisconnect: withError:](#socketDidDisconnect_withError)
 
 [Initialization](#Initialization)
 
 -   [init](#init)
--   [initWithSocketQueue:](#initWithSocketQueue:)
--   [initWithDelegate: delegateQueue:](#initWithDelegate:_delegateQueue:)
--   [initWithDelegate: delegateQueue: socketQueue:](#initWithDelegate:_delegateQueue:_socketQueue:)
+-   [initWithSocketQueue:](#initWithSocketQueue)
+-   [initWithDelegate: delegateQueue:](#initWithDelegate_delegateQueue)
+-   [initWithDelegate: delegateQueue: socketQueue:](#initWithDelegate_delegateQueue_socketQueue)
 
 [Configuration](#Configuration)
 
 -   [delegate](#delegate)
--   [setDelegate:](#setDelegate:)
+-   [setDelegate:](#setDelegate)
 -   [delegateQueue](#delegateQueue)
--   [setDelegateQueue:](#setDelegateQueue:)
--   [getDelegate: delegateQueue:](#getDelegate:_delegateQueue:)
--   [setDelegate: delegateQueue:](#setDelegate:_delegateQueue:)
+-   [setDelegateQueue:](#setDelegateQueue)
+-   [getDelegate: delegateQueue:](#getDelegate_delegateQueue)
+-   [setDelegate: delegateQueue:](#setDelegate_delegateQueue)
 -   [autoDisconnectOnClosedReadStream](#autoDisconnectOnClosedReadStream)
--   [setAutoDisconnectOnClosedReadStream:](#setAutoDisconnectOnClosedReadStream:)
+-   [setAutoDisconnectOnClosedReadStream:](#setAutoDisconnectOnClosedReadStream)
 -   [isIPv4Enabled](#isIPv4Enabled)
--   [setIPv4Enabled:](#setIPv4Enabled:)
+-   [setIPv4Enabled:](#setIPv4Enabled)
 -   [isIPv6Enabled](#isIPv6Enabled)
--   [setIPv6Enabled:](#setIPv6Enabled:)
+-   [setIPv6Enabled:](#setIPv6Enabled)
 -   [isIPv4PreferredOverIPv6](#isIPv4PreferredOverIPv6)
--   [setPreferIPv4OverIPv6:](#setPreferIPv4OverIPv6:)
+-   [setPreferIPv4OverIPv6:](#setPreferIPv4OverIPv6)
 
 [Accepting](#Accepting)
 
--   [acceptOnPort: error:](#acceptOnPort:_error:)
--   [acceptOnInterface: port: error:](#acceptOnInterface:_port:_error:)
+-   [acceptOnPort: error:](#acceptOnPort_error)
+-   [acceptOnInterface: port: error:](#acceptOnInterface_port_error)
 
 [Connecting](#Connecting)
 
--   [connectToHost: onPort: error:](#connectToHost:_onPort:_error:)
--   [connectToHost: onPort: withTimeout: error:](#connectToHost:_onPort:_withTimeout:_error:)
--   [connectToHost: onPort: viaInterface: withTimeout: error:](#connectToHost:_onPort:_viaInterface:_withTimeout:_error:)
+-   [connectToHost: onPort: error:](#connectToHost_onPort_error)
+-   [connectToHost: onPort: withTimeout: error:](#connectToHost_onPort_withTimeout_error)
+-   [connectToHost: onPort: viaInterface: withTimeout: error:](#connectToHost_onPort_viaInterface_withTimeout_error)
 
 [Reading](#Reading)
 
--   [readDataWithTimeout: tag:](#readDataWithTimeout:_tag:)
--   [readDataWithTimeout: buffer: bufferOffset: tag:](#readDataWithTimeout:_buffer:_bufferOffset:_tag:)
--   [readDataWithTimeout: buffer: bufferOffset: maxLength: tag:](#readDataWithTimeout:_buffer:_bufferOffset:_maxLength:_tag:)
--   [readDataToLength: withTimeout: tag:](#readDataToLength:_withTimeout:_tag:)
--   [readDataToLength: withTimeout: buffer: bufferOffset: tag:](#readDataToLength:_withTimeout:_buffer:_bufferOffset:_tag:)
--   [readDataToData: withTimeout: tag:](#readDataToData:_withTimeout:_tag:)
--   [readDataToData: withTimeout: buffer: bufferOffset: tag:](#readDataToData:_withTimeout:_buffer:_bufferOffset:_tag:)
--   [readDataToData: withTimeout: maxLength: tag:](#readDataToData:_withTimeout:_maxLength:_tag:)
--   [readDataToData: withTimeout: buffer: bufferOffset: maxLength: tag:](#readDataToData:_withTimeout:_buffer:_bufferOffset:_maxLength:_tag:)
+-   [readDataWithTimeout: tag:](#readDataWithTimeout_tag)
+-   [readDataWithTimeout: buffer: bufferOffset: tag:](#readDataWithTimeout_buffer_bufferOffset_tag)
+-   [readDataWithTimeout: buffer: bufferOffset: maxLength: tag:](#readDataWithTimeout_buffer_bufferOffset_maxLength_tag)
+-   [readDataToLength: withTimeout: tag:](#readDataToLength_withTimeout_tag)
+-   [readDataToLength: withTimeout: buffer: bufferOffset: tag:](#readDataToLength_withTimeout_buffer_bufferOffset_tag)
+-   [readDataToData: withTimeout: tag:](#readDataToData_withTimeout_tag)
+-   [readDataToData: withTimeout: buffer: bufferOffset: tag:](#readDataToData_withTimeout_buffer_bufferOffset_tag)
+-   [readDataToData: withTimeout: maxLength: tag:](#readDataToData_withTimeout_maxLength_tag)
+-   [readDataToData: withTimeout: buffer: bufferOffset: maxLength: tag:](#readDataToData_withTimeout_buffer_bufferOffset_maxLength_tag)
 
 [Writing](#Writing)
 
--   [writeData: withTimeout: tag:](#writeData:_withTimeout:_tag:)
+-   [writeData: withTimeout: tag:](#writeData_withTimeout_tag)
 
 [Diagnostics](#Diagnostics)
 
@@ -203,11 +203,11 @@ Updated and maintained by Deusty Designs and the Mac development community.
 
 [Security](#Security)
 
--   [startTLS:](#startTLS:)
+-   [startTLS:](#startTLS)
 
 [Advanced](#Advanced)
 
--   [performBlock:](#performBlock:)
+-   [performBlock:](#performBlock)
 -   [socketFD](#socketFD)
 -   [socket4FD](#socket4FD)
 -   [socket6FD](#socket6FD)
@@ -217,28 +217,28 @@ Updated and maintained by Deusty Designs and the Mac development community.
 
 [Utilities](#Utilities)
 
--   [hostFromAddress:](#hostFromAddress:)
--   [portFromAddress:](#portFromAddress:)
--   [getHost: port: fromAddress:](#getHost:_port:_fromAddress:)
+-   [hostFromAddress:](#hostFromAddress)
+-   [portFromAddress:](#portFromAddress)
+-   [getHost: port: fromAddress:](#getHost_port_fromAddress)
 -   [CRLFData](#CRLFData)
 -   [CRData](#CRData)
 -   [LFData](#LFData)
 -   [ZeroData](#ZeroData)
 
 * * * 
-
+<a name="Delegate_Methods"/>
 ## Delegate Methods
 
 GCDAsyncSocket is asynchronous. So for most methods, when you initiate an action on a socket (connecting, accepting, reading, writing) the method will return immediately, and the result of the action will be returned to you via the corresponding delegate method.
 
-<br/>
+<br/><a name="socket_didConnectToHost_port"/>
 **socket: didConnectToHost: port:**
 
 ` - (void)socket:(GCDAsyncSocket *)sock didConnectToHost:(NSString *)host port:(UInt16)port `
 
 > Called when a socket connects and is ready to start reading and writing. The host parameter will be an IP address, not a DNS name.
 
-<br/>
+<br/><a name="socket_didReadData_withTag"/>
 **socket: didReadData: withTag:**
 
 ` - (void)socket:(GCDAsyncSocket *)sock didReadData:(NSData *)data withTag:(long)tag `
@@ -247,7 +247,7 @@ GCDAsyncSocket is asynchronous. So for most methods, when you initiate an action
 
 > The tag parameter is the tag you passed when you requested the read operation. For example, in the readDataWithTimeout:tag: method.
 
-<br/>
+<br/><a name="socket_didReadPartialDataOfLength_tag"/>
 **socket: didReadPartialDataOfLength: tag:**
 
 ` - (void)socket:(GCDAsyncSocket *)sock didReadPartialDataOfLength:(NSUInteger)partialLength tag:(long)tag `
@@ -256,7 +256,7 @@ GCDAsyncSocket is asynchronous. So for most methods, when you initiate an action
 
 > The tag parameter is the tag you passed when you requested the read operation. For example, in the readDataToLength:withTimeout:tag: method.
 
-<br/>
+<br/><a name="socket_shouldTimeoutReadWithTag_elapsed_bytesDone"/>
 **socket: shouldTimeoutReadWithTag: elapsed: bytesDone:**
 
 ```objective-c
@@ -271,7 +271,7 @@ GCDAsyncSocket is asynchronous. So for most methods, when you initiate an action
 
 > Note that this method may be called multiple times for a single read if you return positive numbers.
 
-<br/>
+<br/><a name="socket_didWriteDataWithTag"/>
 **socket: didWriteDataWithTag:**
 
 ` - (void)socket:(GCDAsyncSocket *)sock didWriteDataWithTag:(long)tag `
@@ -280,7 +280,7 @@ GCDAsyncSocket is asynchronous. So for most methods, when you initiate an action
 
 > The tag parameter is the tag you passed when you requested the write operation For example, in the writeData:withTimeout:tag: method.
 
-<br/>
+<br/><a name="socket_didWritePartialDataOfLength_tag"/>
 **socket: didWritePartialDataOfLength: tag:**
 
 ` - (void)socket:(GCDAsyncSocket *)sock didWritePartialDataOfLength:(NSUInteger)partialLength tag:(long)tag `
@@ -289,7 +289,7 @@ GCDAsyncSocket is asynchronous. So for most methods, when you initiate an action
 
 > The tag parameter is the tag you passed when you requested the write operation For example, in the writeData:withTimeout:tag: method.
 
-<br/>
+<br/><a name="socket_shouldTimeoutWriteWithTag_elapsed_bytesDone"/>
 **socket: shouldTimeoutWriteWithTag: elapsed: bytesDone:**
 
 ```objective-c
@@ -304,7 +304,7 @@ GCDAsyncSocket is asynchronous. So for most methods, when you initiate an action
 
 > Note that this method may be called multiple times for a single write if you return positive numbers.
 
-<br/>
+<br/><a name="socketDidSecure"/>
 **socketDidSecure:**
 
 ` - (void)socketDidSecure:(GCDAsyncSocket *)sock `
@@ -315,7 +315,7 @@ GCDAsyncSocket is asynchronous. So for most methods, when you initiate an action
 
 > See Apple's SecureTransport.h file in Security.framework for the list of SSL error codes and their meaning.
 
-<br/>
+<br/><a name="socket_didAcceptNewSocket"/>
 **socket: didAcceptNewSocket:**
 
 ` - (void)socket:(GCDAsyncSocket *)sock didAcceptNewSocket:(GCDAsyncSocket *)newSocket `
@@ -328,7 +328,7 @@ GCDAsyncSocket is asynchronous. So for most methods, when you initiate an action
 
 > By default the socket will create its own internal socket queue to operate on. This is configurable by implementing the newSocketQueueForConnectionFromAddress:onSocket: method.
 
-<br/>
+<br/><a name="newSocketQueueForConnectionFromAddress_onSocket"/>
 **newSocketQueueForConnectionFromAddress: onSocket:**
 
 ` - (dispatch_queue_t)newSocketQueueForConnectionFromAddress:(NSData *)address onSocket:(GCDAsyncSocket *)sock; `
@@ -352,7 +352,7 @@ dispatch_retain(myExistingQueue);
 return myExistingQueue;
 ```
 
-<br/>
+<br/><a name="socketDidCloseReadStream"/>
 **socketDidCloseReadStream:**
 
 ` - (void)socketDidCloseReadStream:(GCDAsyncSocket *)sock `
@@ -361,7 +361,7 @@ return myExistingQueue;
 
 > This delegate method is only called if autoDisconnectOnClosedReadStream has been set to NO. See the discussion on the autoDisconnectOnClosedReadStream method for more information.
 
-<br/>
+<br/><a name="socketDidDisconnect_withError"/>
 **socketDidDisconnect: withError:**
 
 ` - (void)socketDidDisconnect:(GCDAsyncSocket *)sock withError:(NSError *)error `
@@ -382,28 +382,28 @@ The socket queue is the dispatch queue that the GCDAsyncSocket instance operates
 
 The delegate queue and socket queue can optionally be the same.
 
-<br/>
+<br/><a name="init"/>
 **init**
 
 ` - (id)init `
 
 > Invokes the designated initializer with nil values. You will need to set the delegate and delegateQueue before using the socket.
 
-<br/>
+<br/><a name="initWithSocketQueue"/>
 **initWithSocketQueue:**
 
 ` - (id)initWithSocketQueue:(dispatch_queue_t)sq `
 
 > Invokes the designated initializer with the given socketQueue. You will need to set the delegate and delegateQueue before using the socket.
 
-<br/>
+<br/><a name="initWithDelegate_delegateQueue"/>
 **initWithDelegate: delegateQueue:**
 
 ` - (id)initWithDelegate:(id)aDelegate delegateQueue:(dispatch_queue_t)dq `
 
 > Invokes the designated initializer with the given delegate and delegateQueue.
 
-<br/>
+<br/><a name="initWithDelegate_delegateQueue_socketQueue"/>
 **initWithDelegate: delegateQueue: socketQueue:**
 
 ` - (id)initWithDelegate:(id)aDelegate delegateQueue:(dispatch_queue_t)dq socketQueue:(dispatch_queue_t)sq `
@@ -420,14 +420,14 @@ The delegate queue and socket queue can optionally be the same.
 
 ## Configuration
 
-<br/>
+<br/><a name="delegate"/>
 **delegate**
 
 ` - (id)delegate `
 
 > Returns the delegate that is currently set for the socket.
 
-<br/>
+<br/><a name="setDelegate"/>
 **setDelegate:**
 
 ` - (void)setDelegate:(id)delegate `
@@ -436,28 +436,28 @@ The delegate queue and socket queue can optionally be the same.
 
 > It is recommended that you nilify a socket's delegate before releasing the socket. See the disconnect method for more information.
 
-<br/>
+<br/><a name="delegateQueue"/>
 **delegateQueue**
 
 ` - (dispatch_queue_t)delegateQueue `
 
 > Returns the delegateQueue that is currently set for the socket. All delegate methods will be invoked asynchronously on this queue.
 
-<br/>
+<br/><a name="setDelegateQueue"/>
 **setDelegateQueue:**
 
 ` - (void)setDelegateQueue:(dispatch_queue_t)delegateQueue `
 
 > Sets the delegateQueue for the socket. After invoking this method, all future delegate methods will be dispatched on the given delegate queue.
 
-<br/>
+<br/><a name="getDelegate_delegateQueue"/>
 **getDelegate: delegateQueue:**
 
 ` - (void)getDelegate:(id *)delegatePtr delegateQueue:(dispatch_queue_t *)delegateQueuePtr `
 
 > The delegate and delegateQueue often go hand-in-hand. This method provides a thread-safe way to get the current delegate configuration (both the delegate and its queue) in one operation.
 
-<br/>
+<br/><a name="setDelegate_delegateQueue"/>
 **setDelegate: delegateQueue:**
 
 ` - (void)setDelegate:(id)delegate delegateQueue:(dispatch_queue_t)delegateQueue `
@@ -466,7 +466,7 @@ The delegate queue and socket queue can optionally be the same.
 
 > If you plan to change both the delegate and delegateQueue, this method is the preferred way to do so.
 
-<br/>
+<br/><a name="autoDisconnectOnClosedReadStream"/>
 **autoDisconnectOnClosedReadStream**
 
 ` - (BOOL)autoDisconnectOnClosedReadStream `
@@ -483,14 +483,14 @@ The delegate queue and socket queue can optionally be the same.
 
 > The default value is YES.
 
-<br/>
+<br/><a name="setAutoDisconnectOnClosedReadStream"/>
 **setAutoDisconnectOnClosedReadStream:**
 
 ` - (void)setAutoDisconnectOnClosedReadStream:(BOOL)flag `
 
 > Sets the autoDisconnectOnClosedReadStream configuration option. See the discussion above for the autoDisconnectOnClosedReadStream method.
 
-<br/>
+<br/><a name="isIPv4Enabled"/>
 **isIPv4Enabled**
 
 ` - (BOOL)isIPv4Enabled `
@@ -501,7 +501,7 @@ The delegate queue and socket queue can optionally be the same.
 
 > For outgoing connections, this means GCDAsyncSocket can connect to remote hosts running either protocol. If a DNS lookup returns only IPv4 results, GCDAsyncSocket will automatically use IPv4. If a DNS lookup returns only IPv6 results, GCDAsyncSocket will automatically use IPv6. If a DNS lookup returns both IPv4 and IPv6 results, the preferred protocol will be chosen. By default, the preferred protocol is IPv4, but may be configured as desired.
 
-<br/>
+<br/><a name="setIPv4Enabled"/>
 **setIPv4Enabled:**
 
 ` - (void)setIPv4Enabled:(BOOL)flag `
@@ -510,18 +510,18 @@ The delegate queue and socket queue can optionally be the same.
 
 > Note: Changing this property on a socket that is already connected or accepting connections does not affect the current socket. It will only affect future connections (after the current socket has been disconnected). Once set, the preference will affect all future connections on the GCDAsyncSocket instance.
 
-<br/>
+<br/><a name="isIPv6Enabled"/>
 **isIPv6Enabled**
 
 ` - (BOOL)isIPv6Enabled `
 
 > By default, both IPv4 and IPv6 are enabled.
 
-> For accepting incoming connections, this means GCDAsyncSocket automatically supports both protocols, and can simulataneously accept incoming connections on either protocol.
+> For accepting incoming connections, this means GCDAsyncSocket automatically supports both protocols, and can simultaneously accept incoming connections on either protocol.
 
 > For outgoing connections, this means GCDAsyncSocket can connect to remote hosts running either protocol. If a DNS lookup returns only IPv4 results, GCDAsyncSocket will automatically use IPv4. If a DNS lookup returns only IPv6 results, GCDAsyncSocket will automatically use IPv6. If a DNS lookup returns both IPv4 and IPv6 results, the preferred protocol will be chosen. By default, the preferred protocol is IPv4, but may be configured as desired.
 
-<br/>
+<br/><a name="setIPv6Enabled"/>
 **setIPv6Enabled:**
 
 ` - (void)setIPv6Enabled:(BOOL)flag `
@@ -530,14 +530,14 @@ The delegate queue and socket queue can optionally be the same.
 
 > Note: Changing this property on a socket that is already connected or accepting connections does not affect the current socket. It will only affect future connections (after the current socket has been disconnected). Once set, the preference will affect all future connections on the GCDAsyncSocket instance.
 
-<br/>
+<br/><a name="isIPv4PreferredOverIPv6"/>
 **isIPv4PreferredOverIPv6**
 
 ` - (BOOL)isIPv4PreferredOverIPv6 `
 
 > By default, the preferred protocol is IPv4.
 
-<br/>
+<br/><a name="setPreferIPv4OverIPv6"/>
 **setPreferIPv4OverIPv6:**
 
 ` - (void)setPreferIPv4OverIPv6:(BOOL)flag `
@@ -557,7 +557,7 @@ When an incoming connection is accepted, GCDAsyncSocket invokes the following de
 
 Your server code will need to retain the accepted socket (if you want to accept it). Otherwise the newly accepted socket will be deallocated shortly after the delegate method returns (during which time the socketDidDisconnect:withError: may fire.)
 
-<br/>
+<br/><a name="acceptOnPort_error"/>
 **acceptOnPort: error:**
 
 ` - (BOOL)acceptOnPort:(UInt16)port error:(NSError **)errPtr `
@@ -568,7 +568,7 @@ Your server code will need to retain the accepted socket (if you want to accept 
 
 > This method returns YES if the socket was able to start listening. If an error occurs, this method returns NO and sets the optional errPtr variable. An example of an error might be that no delegate has been set, or the socket is already accepting connections.
 
-<br/>
+<br/><a name="acceptOnInterface_port_error"/>
 **acceptOnInterface: port: error:**
 
 ` - (BOOL)acceptOnInterface:(NSString *)interface port:(UInt16)port error:(NSError **)errPtr `
@@ -591,7 +591,7 @@ Your server code will need to retain the accepted socket (if you want to accept 
 
 Once one of the accept or connect methods are called, the GCDAsyncSocket instance is locked in and the other accept/connect methods can't be called without disconnecting the socket first.
 
-<br/>
+<br/><a name="connectToHost_onPort_error"/>
 **connectToHost: onPort: error:**
 
 ` - (BOOL)connectToHost:(NSString *)host onPort:(UInt16)port error:(NSError **)errPtr `
@@ -602,7 +602,7 @@ Once one of the accept or connect methods are called, the GCDAsyncSocket instanc
 
 > Returns YES if the asynchronous connection attempt was started. Returns NO If an error was detected with the request and sets the optional errPtr variable.
 
-<br/>
+<br/><a name="connectToHost_onPort_withTimeout_error"/>
 **connectToHost: onPort: withTimeout: error:**
 
 ` - (BOOL)connectToHost:(NSString *)host onPort:(UInt16)port withTimeout:(NSTimeInterval)timeout error:(NSError **)errPtr `
@@ -611,7 +611,7 @@ Once one of the accept or connect methods are called, the GCDAsyncSocket instanc
 
 > This method invokes connectToHost:onPort:viaInterface:withTimeout:error: and uses the default interface.
 
-<br/>
+<br/><a name="connectToHost_onPort_viaInterface_withTimeout_error"/>
 **connectToHost: onPort: viaInterface: withTimeout: error:**
 
 ```objective-c
@@ -646,7 +646,7 @@ The tag is for your convenience. The tag you pass to the read operation is the t
 
 You can invoke multiple read methods back-to-back. The reads will queued in request order, and will be dequeued and executed serially.
 
-<br/>
+<br/><a name="readDataWithTimeout_tag"/>
 **readDataWithTimeout: tag:**
 
 ` - (void)readDataWithTimeout:(NSTimeInterval)timeout tag:(long)tag `
@@ -657,7 +657,7 @@ You can invoke multiple read methods back-to-back. The reads will queued in requ
 
 > The tag is for your convenience. The tag you pass to the read operation is the tag that is passed back to you in the socket:didReadData:withTag: delegate callback.
 
-<br/>
+<br/><a name="readDataWithTimeout_buffer_bufferOffset_tag"/>
 **readDataWithTimeout: buffer: bufferOffset: tag:**
 
 ```objective-c
@@ -679,7 +679,7 @@ You can invoke multiple read methods back-to-back. The reads will queued in requ
 
 > The tag is for your convenience. The tag you pass to the read operation is the tag that is passed back to you in the onSocket:didReadData:withTag: delegate callback.
 
-<br/>
+<br/><a name="readDataWithTimeout_buffer_bufferOffset_maxLength_tag"/>
 **readDataWithTimeout: buffer: bufferOffset: maxLength: tag:**
 
 ```objective-c
@@ -702,7 +702,7 @@ You can invoke multiple read methods back-to-back. The reads will queued in requ
 
 > The tag is for your convenience. The tag you pass to the read operation is the tag that is passed back to you in the onSocket:didReadData:withTag: delegate callback.
 
-<br/>
+<br/><a name="readDataToLength_withTimeout_tag"/>
 **readDataToLength: withTimeout: tag:**
 
 ` - (void)readDataToLength:(NSUInteger)length withTimeout:(NSTimeInterval)timeout tag:(long)tag `
@@ -715,7 +715,7 @@ You can invoke multiple read methods back-to-back. The reads will queued in requ
 
 > The tag is for your convenience. The tag you pass to the read operation is the tag that is passed back to you in the onSocket:didReadData:withTag: delegate callback.
 
-<br/>
+<br/><a name="readDataToLength_withTimeout_buffer_bufferOffset_tag"/>
 **readDataToLength: withTimeout: buffer: bufferOffset: tag:**
 
 ```objective-c
@@ -738,7 +738,7 @@ You can invoke multiple read methods back-to-back. The reads will queued in requ
 
 > The tag is for your convenience. The tag you pass to the read operation is the tag that is passed back to you in the onSocket:didReadData:withTag: delegate callback
 
-<br/>
+<br/><a name="readDataToData_withTimeout_tag"/>
 **readDataToData: withTimeout: tag:**
 
 ` - (void)readDataToData:(NSData *)data withTimeout:(NSTimeInterval)timeout tag:(long)tag `
@@ -753,7 +753,7 @@ You can invoke multiple read methods back-to-back. The reads will queued in requ
 
 > To read a line from the socket, use the line separator (e.g. CRLF for HTTP) as the "data" parameter. Note that this method is not character-set aware, so if a separator can occur naturally as part of the encoding for a character, the read will prematurely end.
 
-<br/>
+<br/><a name="readDataToData_withTimeout_buffer_bufferOffset_tag"/>
 **readDataToData: withTimeout: buffer: bufferOffset: tag:**
 
 ```objective-c
@@ -778,7 +778,7 @@ You can invoke multiple read methods back-to-back. The reads will queued in requ
 
 > To read a line from the socket, use the line separator (e.g. CRLF for HTTP) as the "data" parameter. Note that this method is not character-set aware, so if a separator can occur naturally as part of the encoding for a character, the read will prematurely end.
 
-<br/>
+<br/><a name="readDataToData_withTimeout_maxLength_tag"/>
 **readDataToData: withTimeout: maxLength: tag:**
 
 ```objective-c
@@ -800,7 +800,7 @@ You can invoke multiple read methods back-to-back. The reads will queued in requ
 
 > To read a line from the socket, use the line separator (e.g. CRLF for HTTP) as the "data" parameter. Note that this method is not character-set aware, so if a separator can occur naturally as part of the encoding for a character, the read will prematurely end.
 
-<br/>
+<br/><a name="readDataToData_withTimeout_buffer_bufferOffset_maxLength_tag"/>
 **readDataToData: withTimeout: buffer: bufferOffset: maxLength: tag:**
 
 ```objective-c
@@ -840,7 +840,7 @@ The tag is for your convenience. The tag you pass to the write operation is the 
 
 You can invoke multiple write methods back-to-back. The writes will be queued in request order, and will be dequeued and executed serially.
 
-<br/>
+<br/><a name="writeData_withTimeout_tag"/>
 **writeData: withTimeout: tag:**
 
 ` - (void)writeData:(NSData *)data withTimeout:(NSTimeInterval)timeout tag:(long)tag `
@@ -855,7 +855,7 @@ You can invoke multiple write methods back-to-back. The writes will be queued in
 
 ## Diagnostics
 
-<br/>
+<br/><a name="isDisconnected"/>
 **isDisconnected**
 
 ` - (BOOL)isDisconnected `
@@ -864,7 +864,7 @@ You can invoke multiple write methods back-to-back. The writes will be queued in
 
 > A disconnected socket may be recycled. That is, it can used again for connecting or listening.
 
-<br/>
+<br/><a name="connectedHost"/>
 **connectedHost**
 
 ` - (NSString *)connectedHost `
@@ -873,7 +873,7 @@ You can invoke multiple write methods back-to-back. The writes will be queued in
 
 > If the socket is not connected, returns nil.
 
-<br/>
+<br/><a name="connectedPort"/>
 **connectedPort**
 
 ` - (UInt16)connectedPort `
@@ -882,7 +882,7 @@ You can invoke multiple write methods back-to-back. The writes will be queued in
 
 > If the socket is not connected, returns 0.
 
-<br/>
+<br/><a name="localHost"/>
 **localHost**
 
 ` - (NSString *)localHost `
@@ -891,7 +891,7 @@ You can invoke multiple write methods back-to-back. The writes will be queued in
 
 > If the socket is not connected, returns nil.
 
-<br/>
+<br/><a name="localPort"/>
 **localPort**
 
 ` - (UInt16)localPort `
@@ -900,7 +900,7 @@ You can invoke multiple write methods back-to-back. The writes will be queued in
 
 > If the socket is not connected, returns 0.
 
-<br/>
+<br/><a name="connectedAddress"/>
 **connectedAddress**
 
 ` - (NSData *)connectedAddress `
@@ -909,7 +909,7 @@ You can invoke multiple write methods back-to-back. The writes will be queued in
 
 > If the socket is not connected, returns nil.
 
-<br/>
+<br/><a name="localAddress"/>
 **localAddress**
 
 ` - (NSData *)localAddress `
@@ -918,7 +918,7 @@ You can invoke multiple write methods back-to-back. The writes will be queued in
 
 > If the socket is not connected, returns nil.
 
-<br/>
+<br/><a name="isIPv4"/>
 **isIPv4**
 
 ` - (BOOL)isIPv4 `
@@ -929,7 +929,7 @@ You can invoke multiple write methods back-to-back. The writes will be queued in
 
 > For server sockets (those that accept incoming connections via accept...) the socket may be both IPv4 and IPv6. This allows a server to automatically support both protocols.
 
-<br/>
+<br/><a name="isIPv6"/>
 **isIPv6**
 
 ` - (BOOL)isIPv6 `
@@ -944,7 +944,7 @@ You can invoke multiple write methods back-to-back. The writes will be queued in
 
 ## Disconnecting
 
-<br/>
+<br/><a name="disconnect"/>
 **disconnect**
 
 ` - (void)disconnect `
@@ -961,7 +961,7 @@ You can invoke multiple write methods back-to-back. The writes will be queued in
 [asyncSocket release];
 ```
 
-<br/>
+<br/><a name="disconnectAfterReading"/>
 **disconnectAfterReading**
 
 ` - (void)disconnectAfterReading `
@@ -970,7 +970,7 @@ You can invoke multiple write methods back-to-back. The writes will be queued in
 
 > After calling this method, the read and write methods will do nothing. The socket will disconnect even if there are still pending writes.
 
-<br/>
+<br/><a name="disconnectAfterWriting"/>
 **disconnectAfterWriting**
 
 ` - (void)disconnectAfterWriting `
@@ -979,7 +979,7 @@ You can invoke multiple write methods back-to-back. The writes will be queued in
 
 > After calling this method, the read and write methods will do nothing. The socket will disconnect even if there are still pending reads.
 
-<br/>
+<br/><a name="disconnectAfterReadingAndWriting"/>
 **disconnectAfterReadingAndWriting**
 
 ` - (void)disconnectAfterReadingAndWriting `
@@ -992,7 +992,7 @@ You can invoke multiple write methods back-to-back. The writes will be queued in
 
 ## Security
 
-<br/>
+<br/><a name="startTLS"/>
 **startTLS:**
 
 ` - (void)startTLS:(NSDictionary *)tlsSettings `
@@ -1030,7 +1030,7 @@ You can invoke multiple write methods back-to-back. The writes will be queued in
 
 ## Advanced
 
-<br/>
+<br/><a name="performBlock"/>
 **performBlock:**
 
 ` - (void)performBlock:(dispatch_block_t)block `
@@ -1050,7 +1050,7 @@ You can invoke multiple write methods back-to-back. The writes will be queued in
 
 > If you save references to any protected variables and use them outside the block, you do so at your own peril.
 
-<br/>
+<br/><a name="socketFD"/>
 **socketFD**
 
 ` - (int)socketFD `
@@ -1063,7 +1063,7 @@ You can invoke multiple write methods back-to-back. The writes will be queued in
 
 > Returns -1 if the socket is disconnected.
 
-<br/>
+<br/><a name="socket4FD"/>
 **socket4FD**
 
 ` - (int)socket4FD `
@@ -1076,7 +1076,7 @@ You can invoke multiple write methods back-to-back. The writes will be queued in
 
 > Returns -1 if the socket is disconnected, or if IPv4 is not being used.
 
-<br/>
+<br/><a name="socket6FD"/>
 **socket6FD**
 
 ` - (int)socket6FD `
@@ -1089,7 +1089,7 @@ You can invoke multiple write methods back-to-back. The writes will be queued in
 
 > Returns -1 if the socket is disconnected, or if IPv6 is not being used.
 
-<br/>
+<br/><a name="readStream"/>
 **readStream**
 
 ` - (CFReadStreamRef)readStream `
@@ -1102,7 +1102,7 @@ You can invoke multiple write methods back-to-back. The writes will be queued in
 
 > Note: Apple has decided to keep the SecureTransport framework private is iOS. This means the only supplied way to do SSL/TLS is via CFStream or some other API layered on top of it. Thus, in order to provide SSL/TLS support on iOS we are forced to rely on CFStream, instead of the preferred and more powerful SecureTransport. Read/write streams are only created if startTLS has been invoked to start SSL/TLS.
 
-<br/>
+<br/><a name="writeStream"/>
 **writeStream**
 
 ` - (CFWriteStreamRef)writeStream `
@@ -1115,7 +1115,7 @@ You can invoke multiple write methods back-to-back. The writes will be queued in
 
 > Note: Apple has decided to keep the SecureTransport framework private is iOS. This means the only supplied way to do SSL/TLS is via CFStream or some other API layered on top of it. Thus, in order to provide SSL/TLS support on iOS we are forced to rely on CFStream, instead of the preferred and more powerful SecureTransport. Read/write streams are only created if startTLS has been invoked to start SSL/TLS.
 
-<br/>
+<br/><a name="sslContext"/>
 **sslContext**
 
 ` - (SSLContextRef)sslContext `
@@ -1130,7 +1130,7 @@ You can invoke multiple write methods back-to-back. The writes will be queued in
 
 ## Utilities
 
-<br/>
+<br/><a name="hostFromAddress"/>
 **hostFromAddress:**
 
 ` + (NSString *)hostFromAddress:(NSData *)address `
@@ -1143,7 +1143,7 @@ You can invoke multiple write methods back-to-back. The writes will be queued in
 
 > Returns nil if an invalid address is given.
 
-<br/>
+<br/><a name="portFromAddress"/>
 **portFromAddress:**
 
 ` + (UInt16)portFromAddress:(NSData *)address `
@@ -1156,7 +1156,7 @@ You can invoke multiple write methods back-to-back. The writes will be queued in
 
 > Returns 0 is an invalid address is given.
 
-<br/>
+<br/><a name="getHost_port_fromAddress"/>
 **getHost: port: fromAddress:**
 
 ` + (BOOL)getHost:(NSString **)hostPtr port:(UInt16 *)portPtr fromAddress:(NSData *)address `
@@ -1169,7 +1169,7 @@ You can invoke multiple write methods back-to-back. The writes will be queued in
 
 > Returns NO if an invalid address is given (in which case neither hostPtr nor portPtr will be modified).
 
-<br/>
+<br/><a name="CRLFData"/>
 **CRLFData**
 
 ` + (NSData *)CRLFData `
@@ -1178,7 +1178,7 @@ You can invoke multiple write methods back-to-back. The writes will be queued in
 
 > A common line separator, for use with the readDataToData:... methods.
 
-<br/>
+<br/><a name="CRData"/>
 **CRData**
 
 ` + (NSData *)CRData `
@@ -1187,7 +1187,7 @@ You can invoke multiple write methods back-to-back. The writes will be queued in
 
 > A common line separator, for use with the readDataToData:... methods.
 
-<br/>
+<br/><a name="LFData"/>
 **LFData**
 
 ` + (NSData *)LFData `
@@ -1196,7 +1196,7 @@ You can invoke multiple write methods back-to-back. The writes will be queued in
 
 > A common line separator, for use with the readDataToData:... methods.
 
-<br/>
+<br/><a name="ZeroData"/>
 **ZeroData**
 
 ` + (NSData *)ZeroData `
