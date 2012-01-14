@@ -26,7 +26,7 @@ Note: Security (TLS/SSL) is something you setup later. These protocols actually 
 The most common way to connect is:
 ```objective-c
 NSError *err = nil;
-if (![socket connectToHost:@"deusty.com" port:80 error:&err]) // Asynchronous!
+if (![socket connectToHost:@"deusty.com" onPort:80 error:&err]) // Asynchronous!
 {
     // If there was an error, it's likely something like "already connected" or "no delegate set"
     NSLog(@"I goofed: %@", err);
