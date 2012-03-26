@@ -99,7 +99,7 @@ Tags are most helpful when it comes to reading:
 #define TAG_CAPABILITIES 11
 #define TAG_MSG 12
 
-- (void)socket:(AsyncSocket *)sender didReadData:(NSData *)data withTag:(long)tag
+- (void)socket:(GCDAsyncSocket *)sender didReadData:(NSData *)data withTag:(long)tag
 {
     if (tag == TAG_WELCOME)
     {
@@ -138,7 +138,7 @@ The first method, readDataToLength, reads and returns data of the given length. 
 You're writing the client-side of a protocol where the server sends responses with a fixed-length header. The header for all responses is exactly 8 bytes. The first 4 bytes contain various flags, etc. And the second 4 bytes contain the length of the response data, which is variable. So you might have code that looks like this:
 
 ```objective-c
-- (void)socket:(AsyncSocket *)sender didReadData:(NSData *)data withTag:(long)tag
+- (void)socket:(GCDAsyncSocket *)sender didReadData:(NSData *)data withTag:(long)tag
 {
     if (tag == TAG_FIXED_LENGTH_HEADER)
     {
@@ -172,7 +172,7 @@ That's just an example. There could be any number of header fields. In other wor
 Well the HTTP protocol explains how. Each line in the header is terminated with a CRLF (carriage-return, line-feed : "\\r\\n"). Furthermore, the end of the header is marked with 2 back-to-back CRLF's. And the length of the body is specified via the "Content-Length" header field. So we could do something like this:
 
 ```objective-c
-- (void)socket:(AsyncSocket *)sender didReadData:(NSData *)data withTag:(long)tag
+- (void)socket:(GCDAsyncSocket *)sender didReadData:(NSData *)data withTag:(long)tag
 {
     if (tag == HTTP_HEADER)
     {
