@@ -20,6 +20,10 @@
     <td>GCDAsyncSocket API Reference</td>
   </tr>
   <tr>
+    <td>[[ARC]]</td>
+    <td>Supporting ARC files in a non-ARC project</td>
+  </tr>
+  <tr>
     <td>[[License]]</td>
     <td>Public Domain License</td>
   </tr>
