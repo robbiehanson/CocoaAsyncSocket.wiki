@@ -60,7 +60,7 @@ There are actually several different connect methods available to you. They affo
 One of the best features of the library is "queued read/write operations". What does that mean? A quick code example may explain it best:
 ```objective-c
 NSError *err = nil;
-if (![socket connectToHost:@"deusty.com" port:80 error:&err]) // Asynchronous!
+if (![socket connectToHost:@"deusty.com" onPort:80 error:&err]) // Asynchronous!
 {
     // If there was an error, it's likely something like "already connected" or "no delegate set"
     NSLog(@"I goofed: %@", err);
