@@ -202,7 +202,7 @@ listenSocket = [[GCDAsyncSocket alloc] initWithDelegate:self delegateQueue:dispa
 NSError *error = nil;
 if (![listenSocket acceptOnPort:port error:&error])
 {
-    NSLog(@"I goofed: %@", error];
+    NSLog(@"I goofed: %@", error);
 }
 
 - (void)socket:(GCDAsyncSocket *)sender didAcceptNewSocket:(GCDAsyncSocket *)newSocket
