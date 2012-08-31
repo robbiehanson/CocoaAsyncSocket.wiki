@@ -16,5 +16,4 @@ They have very similar API's. In fact GCDAsyncSocket is nearly a drop-in replace
 
 There are two separate libraries available for UDP: **GCDAsyncUdpSocket** and **AsyncUdpSocket**.
 
-AsyncUdpSocket is the older of the two. GCAsyncUdpSocket is newer, faster and thread-safe. We generally recommend GCDAsyncUdpSocket.
-
+AsyncUdpSocket is the older of the two. GCDAsyncUdpSocket is newer, faster and thread-safe. We generally recommend GCDAsyncUdpSocket.
