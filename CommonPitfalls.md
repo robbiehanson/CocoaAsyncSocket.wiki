@@ -23,7 +23,7 @@ TCP\_Buffer = "Hi Sandy.Are you busy tonight?"
 and then proceed to send the data as fast as possible. And in order to send data over the network, TCP and other networking protocols will be required to break that data into small pieces that can be transmitted over the medium (ethernet, WiFi, etc). In doing so, TCP may break apart the data in any way it sees fit. Here are some examples of how that data might be broken apart and sent:
 
 1. "Hi San" , "dy.Ar" , "e you " , "busy to" , "night?"
-2. "Hi Sandy.Are you busy" , "tonight?"
+2. "Hi Sandy.Are you busy" , " tonight?"
 3. "Hi Sandy.Are you busy tonight?"
 
 The above examples also demonstrate how the data will arrive at the other end. Let's consider example 1 for a moment.
