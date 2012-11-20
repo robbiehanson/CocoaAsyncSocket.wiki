@@ -1100,7 +1100,7 @@ You can invoke multiple write methods back-to-back. The writes will be queued in
 
 > Provides access to the socket's internal CFReadStream (if SSL/TLS has been started on the socket).
 
-> Note: Apple has decided to keep the SecureTransport framework private is iOS. This means the only supplied way to do SSL/TLS is via CFStream or some other API layered on top of it. Thus, in order to provide SSL/TLS support on iOS we are forced to rely on CFStream, instead of the preferred and more powerful SecureTransport. Read/write streams are only created if startTLS has been invoked to start SSL/TLS.
+> Note: Apple has decided to keep the SecureTransport framework private on iOS. This means the only supplied way to do SSL/TLS is via CFStream or some other API layered on top of it. Thus, in order to provide SSL/TLS support on iOS we are forced to rely on CFStream, instead of the preferred and more powerful SecureTransport. Read/write streams are only created if startTLS has been invoked to start SSL/TLS.
 
 <br/><a name="writeStream"/>
 **writeStream**
@@ -1113,14 +1113,14 @@ You can invoke multiple write methods back-to-back. The writes will be queued in
 
 > Provides access to the socket's internal CFWriteStream (if SSL/TLS has been started on the socket).
 
-> Note: Apple has decided to keep the SecureTransport framework private is iOS. This means the only supplied way to do SSL/TLS is via CFStream or some other API layered on top of it. Thus, in order to provide SSL/TLS support on iOS we are forced to rely on CFStream, instead of the preferred and more powerful SecureTransport. Read/write streams are only created if startTLS has been invoked to start SSL/TLS.
+> Note: Apple has decided to keep the SecureTransport framework private on iOS. This means the only supplied way to do SSL/TLS is via CFStream or some other API layered on top of it. Thus, in order to provide SSL/TLS support on iOS we are forced to rely on CFStream, instead of the preferred and more powerful SecureTransport. Read/write streams are only created if startTLS has been invoked to start SSL/TLS.
 
 <br/><a name="sslContext"/>
 **sslContext**
 
 ` - (SSLContextRef)sslContext `
 
-> This method is only available on Mac OS X (TARGET\_OS\_IPHONE).
+> This method is only available on Mac OS X (TARGET\_OS\_MAC).
 
 > This method is only available from within the context of a performBlock: invocation. See the documentation for the performBlock: method above.
 
