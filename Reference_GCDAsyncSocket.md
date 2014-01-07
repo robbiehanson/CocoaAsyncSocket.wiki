@@ -184,7 +184,7 @@ Updated and maintained by Deusty Designs and the Mac development community.
 
 [Diagnostics](#Diagnostics)
 
--   [isConnected](#isConnected)
+-   [isDisconnected](#isDisconnected)
 -   [connectedHost](#connectedHost)
 -   [connectedPort](#connectedPort)
 -   [localHost](#localHost)
